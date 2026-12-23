@@ -1,0 +1,66 @@
+================================================================
+  ProCam WiFi (Native Android Camera2 App) - APK Build Guide
+================================================================
+
+इस प्रोजेक्ट को PC पर Android Studio डाले बिना सीधे GitHub Actions
+(क्लाउड सर्वर) से APK में बदला जाता है। इससे आपके i7-4770 / 8 GB RAM
+PC पर बिल्कुल लोड नहीं पड़ता।
+
+----------------------------------------------------------------
+1. GitHub पर नया प्राइवेट/पब्लिक Repo बनाकर APK बिल्ड करें
+----------------------------------------------------------------
+1. पहले इस ZIP को कंप्यूटर में "Extract All" करें ताकि
+   "ProCam_Android" फ़ोल्डर बाहर निकल आए।
+2. github.com पर लॉग-इन करें → ऊपर "+" → "New repository" पर जाएँ:
+   - Repository name: ProCam-Android
+   - Public या Private कोई भी चुनें → "Create repository" दबाएँ।
+3. Repo पेज पर "uploading an existing file" पर क्लिक करें।
+4. "ProCam_Android" फ़ोल्डर के अंदर की सारी फ़ाइलें और फ़ोल्डर
+   (app, build.gradle, settings.gradle, gradle.properties) ड्रैग करके
+   डालें और नीचे "Commit changes" दबाएँ।
+5. ज़रूरी चेक (Workflow फ़ाइल के लिए):
+   कई बार ब्राउज़र में ".github" जैसी डॉट वाली छिपी फ़ोल्डर ड्रैग नहीं होती।
+   अगर GitHub Repo पेज पर ".github" फ़ोल्डर न दिखे, तो:
+   - "Add file" → "Create new file" दबाएँ।
+   - नाम बॉक्स में ठीक ये टाइप करें:
+       .github/workflows/build-apk.yml
+   - इस ZIP में मौजूद "build-apk_COPY.yml" को Notepad में खोलकर
+     पूरा टेक्स्ट कॉपी-पेस्ट कर दें और "Commit changes" दबाएँ।
+6. अब GitHub Repo के ऊपर "Actions" टैब खोलें।
+   "Build ProCam Android APK" नाम का बिल्ड चलता हुआ दिखेगा
+   (आमतौर पर ~2 से 3 मिनट लगते हैं)।
+   अगर अपने आप न चले तो बाईं लिस्ट से चुनकर "Run workflow" दबाएँ।
+7. हरा टिक (✓) आने पर उस बिल्ड पर क्लिक करें → नीचे "Artifacts"
+   सेक्शन से "ProCam-Android-APK" डाउनलोड करके Unzip करें।
+   अंदर असली "app-debug.apk" फ़ाइल मिलेगी!
+
+----------------------------------------------------------------
+2. Vivo Y200e 5G / Android फ़ोन में इंस्टॉल करें
+----------------------------------------------------------------
+1. "app-debug.apk" को USB/WhatsApp/Drive से फ़ोन में भेजकर टैप करें।
+2. "Install unknown apps" अनुमति माँगने पर Allow करें और इंस्टॉल करें।
+3. ऐप खोलकर Camera Permission Allow करें।
+4. ऊपर हरी लाइन में आपको दिखेगा:
+     IP: 192.168.0.XX  |  V:9001 C:9002
+
+----------------------------------------------------------------
+3. इस APK में अभी क्या-क्या कंट्रोल मिलते हैं?
+----------------------------------------------------------------
+- फ्रंट, मुख्य बैक, और फोन द्वारा सपोर्टेड अन्य सभी बैक लेंस
+- 1080p / 720p, 30 / 60 FPS, 4 से 16 Mbps H.264 हार्डवेयर एन्कोडिंग
+- Auto Exposure (EV स्लाइडर + AE Lock)
+- Manual Exposure (ISO + असली Shutter Speed 1/1000s से 1/10s)
+- White Balance (Auto, Daylight, Cloudy, Incandescent, Fluorescent, Shade + WB Lock)
+- Auto Focus / Manual Focus स्लाइडर (Infinity से Macro तक)
+- Zoom स्लाइडर, Flash/Torch, Mirror, Rotate, Screen Off (AMOLED Blackout)
+- "Auto All" बटन (सब कुछ एक टैप में वापस Auto पर)
+
+----------------------------------------------------------------
+4. Windows PC (.exe Control Panel) कनेक्शन प्रोटोकॉल
+----------------------------------------------------------------
+अगले स्टेप में हम इसी ऐप के लिए Windows `.exe` बनाएँगे जो सीधे इन
+पोर्ट्स से जुड़कर PC पर बैठे-बैठे सारे कंट्रोल और OBS वीडियो देगा:
+- Video Stream : TCP Port 9001 (Raw Hardware H.264 Annex-B)
+- Live Control : TCP Port 9002 (JSON lines: get_caps, get_state, set, switch_camera, set_video, keyframe, reset_auto)
+- Auto Discover: UDP Port 9003 (PROCAM|9001|9002|<model>)
+================================================================
